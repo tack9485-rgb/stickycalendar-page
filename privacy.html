@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스티커달력 개인정보처리방침</title>
+<style>
+  body { font-family: "맑은 고딕", "Malgun Gothic", sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 60px;
+         line-height: 1.7; color: #2b2b2b; background: #fffdf3; }
+  h1 { font-size: 1.6em; margin-bottom: 0.2em; }
+  h2 { font-size: 1.15em; margin-top: 2em; border-bottom: 2px solid #f2dd7a; padding-bottom: 4px; }
+  .lead { color: #666; margin-top: 0; }
+  ul { padding-left: 1.3em; }
+  code { background: #f4efd6; padding: 1px 4px; border-radius: 3px; font-size: 0.92em; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+  th, td { border: 1px solid #e2dcbf; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #fff4b8; }
+  footer { margin-top: 3em; font-size: 0.9em; color: #777; border-top: 1px solid #e5e0c8; padding-top: 12px; }
+  a { color: #1e5aa8; }
+</style>
+</head>
+<body>
+
+<h1>스티커달력 개인정보처리방침</h1>
+<p class="lead">시행일: 2026년 12월 24일 · <a href="index.html">스티커달력 소개로 돌아가기</a></p>
+
+<p>스티커달력(이하 "프로그램")은 윈도 PC 에서 도는 개인용 메모·달력 프로그램입니다.
+이 방침은 사용자가 <b>구글 캘린더 연결</b>을 켰을 때 프로그램이 구글 계정의 어떤 정보를 어떻게 다루는지 설명합니다.
+구글 캘린더 연결을 켜지 않으면 프로그램은 구글에 접속하지 않습니다.</p>
+
+<h2>1. 요청하는 구글 권한</h2>
+<table>
+  <tr><th>권한 (scope)</th><th>쓰는 곳</th></tr>
+  <tr><td><code>https://www.googleapis.com/auth/calendar.events</code></td>
+      <td>사용자가 짝 지은 캘린더의 일정을 읽고, 스티커에서 만든·고친 일정을 그 캘린더에 넣고·고치고·지우기</td></tr>
+  <tr><td><code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code></td>
+      <td>스티커와 짝 지을 캘린더를 고르도록 내 캘린더 목록(이름)을 보여 주기 - 읽기만</td></tr>
+</table>
+<p>로그인과 허락은 사용자가 기본 브라우저의 구글 화면에서 직접 합니다. 허락 결과는 이 PC 안의 임시 주소(127.0.0.1)로만 돌아옵니다.</p>
+
+<h2>2. 읽는 것</h2>
+<ul>
+  <li><b>캘린더 목록</b>: 캘린더 번호와 이름 (짝 지을 캘린더를 고를 때만). 구글 공휴일 캘린더는 목록에서 뺍니다.</li>
+  <li><b>짝 지은 캘린더 하나의 일정</b>: 사용자가 '구글과 맞추기'를 누를 때, 지난 30일부터 앞으로 90일 사이 일정의
+      제목, 시작·끝 날짜와 시각, 반복 규칙, 지워졌는지 여부, 일정 번호와 고친 표시, 이 프로그램이 붙인 숨은 꼬리표.</li>
+  <li>일정의 설명·장소·참석자 등 위에 없는 내용은 쓰지 않으며 저장하지 않습니다. 짝 짓지 않은 다른 캘린더의 일정은 읽지 않습니다.</li>
+</ul>
+
+<h2>3. 쓰는 것 (구글 캘린더에 바꾸는 것)</h2>
+<ul>
+  <li>사용자가 '구글과 맞추기'를 누를 때만, 짝 지은 캘린더 하나에:
+    <ul>
+      <li>스티커에서 날짜가 정해진 줄을 일정으로 넣거나 고칩니다 (제목, 시작·끝, 시간대, 반복 규칙).</li>
+      <li>프로그램이 넣은 일정에는 다시 찾기 위한 숨은 꼬리표(<code>extendedProperties.private</code> 의 <code>sticky=1</code>, 줄 번호)를 붙입니다. 이 꼬리표에는 개인정보가 들어가지 않습니다.</li>
+      <li>스티커에서 지운 줄은 사용자에게 물어보고, 사용자가 고른 경우에만 구글에서도 지웁니다.</li>
+    </ul>
+  </li>
+  <li>전화번호·주민등록번호·차량번호·계좌번호 모양이 보이는 줄은 구글에 보내지 않습니다.</li>
+  <li>사용자가 만든 다른 일정의 설명 등 프로그램이 다루지 않는 칸은 바꾸지 않습니다.</li>
+</ul>
+
+<h2>4. 저장하는 곳</h2>
+<p>모두 사용자 PC 안의 <code>%APPDATA%\스티커달력</code> 폴더에만 저장합니다.</p>
+<table>
+  <tr><th>무엇</th><th>어떻게</th><th>언제까지</th></tr>
+  <tr><td>로그인 유지 정보 (refresh token)</td>
+      <td>윈도 사용자 암호화(DPAPI)로 잠가 파일로 저장. 같은 PC 의 같은 윈도 사용자만 풀 수 있음. 잠글 수 없으면 저장하지 않음.
+          짧게 쓰는 접속 정보(access token)는 메모리에만 두고 저장하지 않음.</td>
+      <td>연결을 끊을 때까지</td></tr>
+  <tr><td>짝 지은 캘린더의 번호·이름, 받은 일정 (제목·날짜·시각·반복·일정 번호)</td>
+      <td>스티커 메모 장부 파일에 메모와 함께</td>
+      <td>사용자가 스티커 줄을 지우거나 폴더를 지울 때까지 (연결을 끊어도 스티커 줄은 남음)</td></tr>
+  <tr><td>맞춤 기록 (양쪽에서 고친 줄의 바뀌기 전 글, 되돌리기용)</td>
+      <td>같은 폴더의 기록 파일</td>
+      <td>최근 100개만 남김</td></tr>
+</table>
+<p><b>메모 장부와 맞춤 기록은 암호화하지 않은 보통 파일(JSON)입니다.</b> 이 PC 에 로그인할 수 있는 사람은 열어 볼 수 있습니다 (암호화되는 것은 로그인 유지 정보뿐).</p>
+<p>오류가 나면 같은 폴더의 오류 기록에 오류 번호·종류만 적고, 일정 내용·캘린더 이름·메일 주소는 적지 않습니다.</p>
+
+<h2>5. 다른 곳으로 보내는 것</h2>
+<ul>
+  <li>프로그램은 구글 서버(<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>)하고만 통신합니다.</li>
+  <li>만든 사람이나 그 밖의 서버로 보내는 정보는 <b>없습니다</b>. 광고·분석·사용 통계를 모으지 않습니다.</li>
+  <li>구글에서 받은 정보를 팔거나 남에게 넘기지 않으며, 광고에 쓰지 않습니다.</li>
+  <li>프로그램이 구글 API 에서 받은 정보를 쓰고 다루는 방식은
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>
+      (제한적 사용 요건 포함)을 따릅니다.</li>
+  <li>'메모 보내기'로 만든 .stky 파일은 사용자가 직접 다른 사람에게 건넬 때만 PC 밖으로 나갑니다 (프로그램이 보내지 않음).</li>
+</ul>
+
+<h2>6. 연결 끊는 법</h2>
+<ul>
+  <li><b>스티커 한 장만</b>: 스티커 [≡] → 구글 달력 → '안 함'. 구글 쪽 일정은 그대로 두거나, 이 프로그램이 넣은 것만 지울 수 있습니다.</li>
+  <li><b>모두 끊기</b>: [≡] → 설정… → '모든 연결 끊기…'. 모든 짝을 풀고, 로그인 유지 정보를 구글에 반납(revoke)한 뒤 PC 에서 지웁니다.</li>
+  <li><b>구글 계정에서</b>: <a href="https://myaccount.google.com/permissions">구글 계정 → 보안 → 타사 앱 액세스</a>에서 스티커달력의 권한을 없앨 수 있습니다.</li>
+  <li>어느 방법이든 스티커 메모 자체는 지워지지 않습니다.</li>
+</ul>
+
+<h2>7. 자료 지우는 법</h2>
+<ol>
+  <li>[≡] → 설정… → '모든 연결 끊기…' (구글 로그인 반납)</li>
+  <li>[≡] → 설정… → '컴퓨터 켤 때 같이 켜기' 끄기, 그다음 [≡] → 모두 끄기</li>
+  <li>프로그램 폴더 지우기</li>
+  <li>윈도우키+R → <code>%APPDATA%\스티커달력</code> → 그 안의 것 모두 지우기 (메모·로그인 유지 정보·기록이 모두 사라지며 되돌릴 수 없습니다)</li>
+</ol>
+<p>프로그램이 구글 캘린더에 넣은 일정은 구글 캘린더에 남습니다. 필요하면 6번의 '이 프로그램이 넣은 것만 지우기'를 쓰거나 구글 캘린더에서 지우세요.</p>
+
+<h2>8. 방침이 바뀔 때</h2>
+<p>이 방침을 바꾸면 이 페이지에 새 시행일과 함께 올립니다.</p>
+
+<h2>9. 문의</h2>
+<p><a href="mailto:tack9485@gmail.com">tack9485@gmail.com</a></p>
+
+<footer>
+  <a href="index.html">스티커달력 소개</a> · 스티커달력은 개인이 만든 프로그램입니다.
+</footer>
+
+</body>
+</html>
